@@ -1,0 +1,47 @@
+# Included by project.yml only when the packet tunnel is part of the build.
+packages:
+  DnsLibsBinary:
+    path: Packages/DnsLibsBinary
+
+targets:
+  App:
+    dependencies:
+      - target: Tunnel
+      # DnsLibs is a dynamic framework. Linking it into the app makes Xcode embed
+      # it in the app's Frameworks folder, where the tunnel extension loads it.
+      - package: DnsLibsBinary
+        product: AGDnsProxy
+
+  # DNS-only packet tunnel: filters DNS on the device with AdGuard DnsLibs.
+  # Only DNS traffic to one private address enters the tunnel (split mode).
+  Tunnel:
+    type: app-extension
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - Tunnel
+    dependencies:
+      - package: Core
+      - package: DnsLibsBinary
+        product: AGDnsProxy
+      - sdk: NetworkExtension.framework
+      - sdk: Cocoa.framework
+        destinationFilters: [macOS]
+    info:
+      path: Tunnel/Generated/Tunnel-Info.plist
+      properties:
+        CFBundleDisplayName: Your Adblocker DNS
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AppGroupIdentifier: $(APP_GROUP_ID)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PacketTunnelProvider
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).Tunnel
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": Config/Tunnel-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Config/Tunnel-macOS.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        SKIP_INSTALL: YES
+        "LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]": "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+        "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]": "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"

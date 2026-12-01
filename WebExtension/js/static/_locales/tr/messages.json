@@ -1,0 +1,64 @@
+{
+    "extension_name": {
+        "message": "Your Adblocker"
+    },
+    "extension_description": {
+        "message": "Safari'de reklamları ve takipçileri engeller."
+    },
+    "state_protected": {
+        "message": "Bu sitede reklamlar ve takipçiler engelleniyor."
+    },
+    "state_allowed": {
+        "message": "Bu sitede hiçbir şey engellenmiyor."
+    },
+    "state_off": {
+        "message": "Koruma kapalı. Your Adblocker uygulamasından açın."
+    },
+    "state_unsupported": {
+        "message": "Engelleme bu sayfada geçerli değil."
+    },
+    "allow_site": {
+        "message": "Bu sitede reklamlara izin ver"
+    },
+    "block_site": {
+        "message": "Bu sitede reklamları engelle"
+    },
+    "applying": {
+        "message": "Uygulanıyor…"
+    },
+    "open_app_hint": {
+        "message": "Kaydedildi. Safari'de uygulanması için Your Adblocker uygulamasını bir kez açın."
+    },
+    "failed": {
+        "message": "İşlem tamamlanamadı. Your Adblocker uygulamasından tekrar deneyin."
+    },
+    "report_ad": {
+        "message": "Reklam bildir"
+    },
+    "report_subject": {
+        "message": "$HOST$ sitesinde engellenmeyen reklam",
+        "placeholders": {
+            "host": {
+                "content": "$1"
+            }
+        }
+    },
+    "report_intro": {
+        "message": "Gördüğünüz reklamı anlatın (sayfanın neresinde, nasıl görünüyordu):"
+    },
+    "report_page": {
+        "message": "Sayfa"
+    },
+    "report_version": {
+        "message": "Uygulama sürümü"
+    },
+    "report_system": {
+        "message": "Sistem"
+    },
+    "report_lists": {
+        "message": "Filtre listeleri"
+    },
+    "state_unlicensed": {
+        "message": "Koruma etkin değil. Ücretsiz denemeyi başlatmak veya kilidi açmak için Your Adblocker uygulamasını açın."
+    }
+}

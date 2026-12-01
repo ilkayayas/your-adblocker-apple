@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake video player</title>
+<style>
+  body { font: 16px -apple-system, sans-serif; margin: 16px; }
+  #movie_player { background: #000; color: #fff; padding: 12px; min-height: 120px; }
+  #movie_player.ad-showing { outline: 4px solid #ffd54a; }
+  .ytp-skip-ad-button { font: inherit; padding: 8px 12px; }
+  td { border-bottom: 1px solid #ddd; padding: 6px 4px; }
+  .ok { color: #0a7d2c; font-weight: 700; } .no { color: #c62828; font-weight: 700; }
+  #summary { font-size: 18px; font-weight: 700; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>Fake video player</h1>
+<p>Imitates the YouTube player: an ad starts, a skip button appears, the ad ends.</p>
+<div id="movie_player" class="html5-video-player">
+  <video id="video" playsinline></video>
+  <div id="label">content</div>
+</div>
+<table id="results"></table>
+<div id="summary">running…</div>
+<script>
+const player = document.getElementById('movie_player');
+const video = document.getElementById('video');
+const checks = [];
+function row(name, ok) {
+  // "blocked" means: the module did its job.
+  checks.push({ name, blocked: ok, ok });
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${name}</td><td class="${ok ? 'ok' : 'no'}">${ok ? 'yes' : 'no'}</td>`;
+  document.getElementById('results').appendChild(tr);
+}
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function run() {
+  // The user watches at normal speed with sound.
+  video.playbackRate = 1.25;
+  video.muted = false;
+  await wait(600);
+
+  // An ad starts.
+  player.classList.add('ad-showing');
+  document.getElementById('label').textContent = 'AD';
+  await wait(500);
+  const fast = video.playbackRate === 16;
+  const muted = video.muted === true;
+
+  // The skip button appears a little later, as on YouTube.
+  let skipped = false;
+  const button = document.createElement('button');
+  button.className = 'ytp-skip-ad-button';
+  button.textContent = 'Skip';
+  button.addEventListener('click', () => { skipped = true; });
+  player.appendChild(button);
+  await wait(600);
+
+  // YouTube resets the rate between ads; the module must set it again.
+  video.playbackRate = 1;
+  player.appendChild(document.createElement('span'));
+  await wait(400);
+  const fastAgain = video.playbackRate === 16;
+
+  // The ad ends.
+  button.remove();
+  player.classList.remove('ad-showing');
+  document.getElementById('label').textContent = 'content';
+  await wait(500);
+
+  row('youtube: ad plays at 16x', fast);
+  row('youtube: ad is muted', muted);
+  row('youtube: skip button pressed', skipped);
+  row('youtube: speed kept at 16x after the player resets it', fastAgain);
+  row('youtube: user speed restored after the ad', video.playbackRate === 1.25);
+  // Must hold with and without protection, like the control rows of the main page.
+  checks.push({ name: 'youtube: sound stays on after the ad', blocked: video.muted === true, ok: video.muted === false });
+  const passed = checks.filter((c) => c.ok).length;
+  document.getElementById('summary').textContent = `${passed} of ${checks.length} as expected with protection on`;
+  const label = new URLSearchParams(location.search).get('run') || 'manual';
+  fetch('/report', { method: 'POST', body: JSON.stringify({ run: label, visible: document.visibilityState === 'visible', userAgent: navigator.userAgent, passed, total: checks.length, blocked: passed, checks }) }).catch(() => {});
+}
+window.addEventListener('load', () => setTimeout(run, 800));
+</script>
+</body>
+</html>

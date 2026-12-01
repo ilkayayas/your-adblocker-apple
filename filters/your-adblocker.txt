@@ -1,0 +1,19 @@
+! Title: Your Adblocker filter
+! Description: Rules maintained by Your Adblocker in addition to the AdGuard filters.
+! Version: 1.0.0
+! Expires: 1 days
+! License: GPL-3.0
+!
+! Sponsor banners that are part of the site's own page: the image is served by
+! the site itself, so list rules miss it. The click link to the ad server gives
+! it away, so hide such links and the block that directly holds them.
+##a[href*="doubleclick.net/gampad/clk"]
+##:is(div,section,aside,figure,li,ins):has(> a[href*="doubleclick.net/gampad/clk"])
+##a[href*="adclick.g.doubleclick.net/"]
+##:is(div,section,aside,figure,li,ins):has(> a[href*="adclick.g.doubleclick.net/"])
+##a[href*="ad.doubleclick.net/ddm/"]
+##:is(div,section,aside,figure,li,ins):has(> a[href*="ad.doubleclick.net/ddm/"])
+##a[href*="googleads.g.doubleclick.net/pcs/click"]
+##:is(div,section,aside,figure,li,ins):has(> a[href*="googleads.g.doubleclick.net/pcs/click"])
+##a[href*="googleadservices.com/pagead/aclk"]
+##:is(div,section,aside,figure,li,ins):has(> a[href*="googleadservices.com/pagead/aclk"])

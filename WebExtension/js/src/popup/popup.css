@@ -1,0 +1,74 @@
+:root {
+    color-scheme: light dark;
+    --text: #1c1c1e;
+    --secondary: #6b6b70;
+    --accent: #0a84ff;
+    --surface: #f2f2f7;
+    --ok: #248a3d;
+    --warn: #b25000;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text: #f2f2f7;
+        --secondary: #a1a1a8;
+        --surface: #2c2c2e;
+        --ok: #30d158;
+        --warn: #ff9f0a;
+    }
+}
+body {
+    margin: 0;
+    font: -apple-system-body;
+    font-family: -apple-system, system-ui, sans-serif;
+    color: var(--text);
+}
+main {
+    /* A popover on the Mac takes this width; on iPhone the sheet is wider. */
+    min-width: 300px;
+    box-sizing: border-box;
+    padding: 16px;
+}
+header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.title {
+    font-weight: 600;
+}
+.host {
+    color: var(--secondary);
+    font-size: 0.9em;
+    word-break: break-all;
+}
+.state {
+    margin: 14px 0;
+}
+.state.protected { color: var(--ok); }
+.state.allowed, .state.off { color: var(--warn); }
+.hint {
+    color: var(--secondary);
+    font-size: 0.9em;
+    margin: 10px 0 0;
+}
+button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    cursor: pointer;
+}
+button[disabled] { opacity: 0.6; }
+.primary {
+    background: var(--accent);
+    color: white;
+    font-weight: 600;
+}
+.secondary {
+    margin-top: 10px;
+    background: var(--surface);
+    color: var(--text);
+}

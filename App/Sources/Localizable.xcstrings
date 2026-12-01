@@ -1,0 +1,1441 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%lld of %lld content blockers are off": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld içerik engelleyiciden %1$lld tanesi kapalı"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld content blockers are off"
+          }
+        }
+      }
+    },
+    "%lld of %lld turned on": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld engelleyiciden %1$lld tanesi açık"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld turned on"
+          }
+        }
+      }
+    },
+    "%lld rules": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kural"
+          }
+        }
+      }
+    },
+    "%lld rules active in Safari": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari'de %lld kural etkin"
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hakkında"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekle"
+          }
+        }
+      }
+    },
+    "Ads": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reklamlar"
+          }
+        }
+      }
+    },
+    "Ads and trackers are not blocked": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reklamlar ve takipçiler engellenmiyor"
+          }
+        }
+      }
+    },
+    "Advanced rules": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelişmiş kurallar"
+          }
+        }
+      }
+    },
+    "Allowed sites": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verilen siteler"
+          }
+        }
+      }
+    },
+    "Almost ready": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neredeyse hazır"
+          }
+        }
+      }
+    },
+    "Analytics and tracking scripts": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analitik ve takip betikleri"
+          }
+        }
+      }
+    },
+    "Annoyances": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rahatsız ediciler"
+          }
+        }
+      }
+    },
+    "App banners, chat widgets, newsletter prompts": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama banner'ları, sohbet balonları, bülten istekleri"
+          }
+        }
+      }
+    },
+    "Banners, video ads and sponsored content": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banner, video ve sponsorlu içerik reklamları"
+          }
+        }
+      }
+    },
+    "Blocking inside pages works in Safari. Other browsers and apps are not covered yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayfa içi engelleme Safari'de çalışır. Diğer tarayıcılar ve uygulamalar henüz kapsam dışında."
+          }
+        }
+      }
+    },
+    "Blocks ad and tracker domains in all apps and browsers": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm uygulamalarda ve tarayıcılarda reklam ve takipçi alan adlarını engeller"
+          }
+        }
+      }
+    },
+    "Blocks ads and trackers in Safari": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari'de reklamları ve takipçileri engeller"
+          }
+        }
+      }
+    },
+    "Checking for filter updates…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtre güncellemeleri denetleniyor…"
+          }
+        }
+      }
+    },
+    "Choose automatically": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik seç"
+          }
+        }
+      }
+    },
+    "Components": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileşenler"
+          }
+        }
+      }
+    },
+    "Connectivity Assist": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı Yardımı"
+          }
+        }
+      }
+    },
+    "Content blockers": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçerik engelleyiciler"
+          }
+        }
+      }
+    },
+    "Cookie consent banners": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çerez onay pencereleri"
+          }
+        }
+      }
+    },
+    "Cookie notices": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çerez uyarıları"
+          }
+        }
+      }
+    },
+    "Custom": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özel"
+          }
+        }
+      }
+    },
+    "Custom address": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özel adres"
+          }
+        }
+      }
+    },
+    "DNS protection": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNS koruması"
+          }
+        }
+      }
+    },
+    "DNS protection is off": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNS koruması kapalı"
+          }
+        }
+      }
+    },
+    "DNS protection is on": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNS koruması açık"
+          }
+        }
+      }
+    },
+    "DNS protection stops apps and browsers from reaching known ad and tracker domains. It cannot hide ads inside pages or block ads in the YouTube app.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNS koruması, uygulamaların ve tarayıcıların bilinen reklam ve takipçi alan adlarına ulaşmasını engeller. Sayfaların içindeki reklamları gizleyemez ve YouTube uygulamasındaki reklamları engelleyemez."
+          }
+        }
+      }
+    },
+    "DNS protection turns off while the device is on these networks, for example at work where a company filter is required.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihaz bu ağlardayken DNS koruması kapanır; örneğin şirket filtresinin zorunlu olduğu iş yerinde."
+          }
+        }
+      }
+    },
+    "Details": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntılar"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
+          }
+        }
+      }
+    },
+    "Enter a DNS-over-HTTPS address that starts with https://": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https:// ile başlayan bir DNS-over-HTTPS adresi girin"
+          }
+        }
+      }
+    },
+    "Enter a site address such as example.com.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "example.com gibi bir site adresi girin."
+          }
+        }
+      }
+    },
+    "Everything happens on this device. No account, no tracking.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her şey bu cihazda gerçekleşir. Hesap yok, takip yok."
+          }
+        }
+      }
+    },
+    "Filter lists": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtre listeleri"
+          }
+        }
+      }
+    },
+    "Filtering service": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtreleme hizmeti"
+          }
+        }
+      }
+    },
+    "Free trial: %lld days left": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz deneme: %lld gün kaldı"
+          }
+        }
+      }
+    },
+    "GNU General Public License, version 3": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GNU Genel Kamu Lisansı, sürüm 3"
+          }
+        }
+      }
+    },
+    "Got it": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anladım"
+          }
+        }
+      }
+    },
+    "How it works": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl çalışır"
+          }
+        }
+      }
+    },
+    "It is distributed without any warranty, not even the implied warranty of merchantability or fitness for a particular purpose. See the license for details.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir garanti olmaksızın dağıtılır; satılabilirlik veya belirli bir amaca uygunluk için zımni garanti dahi verilmez. Ayrıntılar için lisansa bakın."
+          }
+        }
+      }
+    },
+    "Keep your protection": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korumanızı sürdürün"
+          }
+        }
+      }
+    },
+    "Known scam and fraud pages": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilinen dolandırıcılık sayfaları"
+          }
+        }
+      }
+    },
+    "Last checked": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son denetim"
+          }
+        }
+      }
+    },
+    "License": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisans"
+          }
+        }
+      }
+    },
+    "Lifetime access is unlocked": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ömür boyu erişim açık"
+          }
+        }
+      }
+    },
+    "Like and share buttons, embedded feeds": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beğen ve paylaş butonları, gömülü akışlar"
+          }
+        }
+      }
+    },
+    "Loading rules into Safari…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurallar Safari'ye yükleniyor…"
+          }
+        }
+      }
+    },
+    "Method": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yöntem"
+          }
+        }
+      }
+    },
+    "Needs your approval": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onayınız gerekiyor"
+          }
+        }
+      }
+    },
+    "Network name": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ağ adı"
+          }
+        }
+      }
+    },
+    "Never": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiç"
+          }
+        }
+      }
+    },
+    "No subscription, no account, no tracking": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonelik yok, hesap yok, takip yok"
+          }
+        }
+      }
+    },
+    "None": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yok"
+          }
+        }
+      }
+    },
+    "Not chosen": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçilmedi"
+          }
+        }
+      }
+    },
+    "Not now": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi değil"
+          }
+        }
+      }
+    },
+    "Nothing is blocked on these sites.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sitelerde hiçbir şey engellenmez."
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık"
+          }
+        }
+      }
+    },
+    "On iOS 27, Connectivity Assist can send some DNS requests over cellular data when Wi-Fi is weak, which goes around this filter. To prevent that, turn Connectivity Assist off in Settings, Wi-Fi. The Filtering service method is not affected.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27'de Bağlantı Yardımı, Wi-Fi zayıfken bazı DNS isteklerini hücresel veri üzerinden gönderebilir ve bu filtrenin dışına çıkar. Bunu önlemek için Ayarlar, Wi-Fi bölümünden Bağlantı Yardımı'nı kapatın. Filtreleme hizmeti yöntemi bundan etkilenmez."
+          }
+        }
+      }
+    },
+    "On this device": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihazda"
+          }
+        }
+      }
+    },
+    "One more step": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir adım daha"
+          }
+        }
+      }
+    },
+    "One purchase for iPhone, iPad and Mac": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone, iPad ve Mac için tek satın alma"
+          }
+        }
+      }
+    },
+    "Open Safari settings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari ayarlarını açın"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar'ı aç"
+          }
+        }
+      }
+    },
+    "Open the Settings app": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar uygulamasını açın"
+          }
+        }
+      }
+    },
+    "Open the entry named just Your Adblocker and set All Websites to Allow": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adı yalnızca Your Adblocker olan girişi açın ve Tüm Web Siteleri'ni İzin Ver yapın"
+          }
+        }
+      }
+    },
+    "Open-source licenses": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık kaynak lisansları"
+          }
+        }
+      }
+    },
+    "Other": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer"
+          }
+        }
+      }
+    },
+    "Other annoyances": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rahatsız ediciler"
+          }
+        }
+      }
+    },
+    "Plays ads in the player fast and muted and skips them when possible": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynatıcıdaki reklamları hızlı ve sessiz oynatır, mümkün olduğunda atlar"
+          }
+        }
+      }
+    },
+    "Pop-up windows and overlays": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açılır pencereler ve katmanlar"
+          }
+        }
+      }
+    },
+    "Pop-ups": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pop-up'lar"
+          }
+        }
+      }
+    },
+    "Prepared": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazırlandı"
+          }
+        }
+      }
+    },
+    "Preparing rules…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurallar hazırlanıyor…"
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik"
+          }
+        }
+      }
+    },
+    "Protection is not active": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koruma etkin değil"
+          }
+        }
+      }
+    },
+    "Protection is off": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koruma kapalı"
+          }
+        }
+      }
+    },
+    "Protection is on": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koruma açık"
+          }
+        }
+      }
+    },
+    "Purchases": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satın almalar"
+          }
+        }
+      }
+    },
+    "Purchases are not available right now. Check your connection and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satın alma şu anda kullanılamıyor. Bağlantınızı kontrol edip tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Regional filters": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölgesel filtreler"
+          }
+        }
+      }
+    },
+    "Remove %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sitesini kaldır"
+          }
+        }
+      }
+    },
+    "Restore Purchases": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satın Alınanları Geri Yükle"
+          }
+        }
+      }
+    },
+    "Rules in Safari": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari'deki kurallar"
+          }
+        }
+      }
+    },
+    "Rules left out": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışarıda kalan kurallar"
+          }
+        }
+      }
+    },
+    "Safari allows up to 150,000 rules per content blocker.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari her içerik engelleyici için en çok 150.000 kurala izin verir."
+          }
+        }
+      }
+    },
+    "Safari could not load these rules: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari bu kuralları yükleyemedi: %@"
+          }
+        }
+      }
+    },
+    "Safari only blocks ads after you switch the content blockers on. It takes a minute and you do it once.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari, reklamları ancak içerik engelleyicileri açtıktan sonra engeller. Bir dakika sürer ve yalnızca bir kez yaparsınız."
+          }
+        }
+      }
+    },
+    "Safari protection": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari koruması"
+          }
+        }
+      }
+    },
+    "Scam sites": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dolandırıcılık siteleri"
+          }
+        }
+      }
+    },
+    "Security": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güvenlik"
+          }
+        }
+      }
+    },
+    "Select the Extensions tab": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uzantılar sekmesini seçin"
+          }
+        }
+      }
+    },
+    "Select the entry named just Your Adblocker and allow it on all websites": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adı yalnızca Your Adblocker olan girişi seçin ve tüm web sitelerinde izin verin"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar"
+          }
+        }
+      }
+    },
+    "Social media widgets": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sosyal medya araçları"
+          }
+        }
+      }
+    },
+    "Some rules did not fit within Safari's limits. Turning off a category or a regional filter makes room.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazı kurallar Safari'nin sınırlarına sığmadı. Bir kategoriyi veya bölgesel filtreyi kapatmak yer açar."
+          }
+        }
+      }
+    },
+    "Source code": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak kodu"
+          }
+        }
+      }
+    },
+    "Speeds through YouTube ads in Safari": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari'de YouTube reklamlarını hızla geçer"
+          }
+        }
+      }
+    },
+    "Start 7-day free trial": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 günlük ücretsiz denemeyi başlat"
+          }
+        }
+      }
+    },
+    "Start the free trial or unlock lifetime access to use DNS protection.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNS korumasını kullanmak için ücretsiz denemeyi başlatın veya ömür boyu erişimi açın."
+          }
+        }
+      }
+    },
+    "Start the free trial to block ads": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reklamları engellemek için ücretsiz denemeyi başlatın"
+          }
+        }
+      }
+    },
+    "Starting…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlatılıyor…"
+          }
+        }
+      }
+    },
+    "Tap Apps, then Safari": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamalar'a, ardından Safari'ye dokunun"
+          }
+        }
+      }
+    },
+    "Tap Extensions": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uzantılar'a dokunun"
+          }
+        }
+      }
+    },
+    "The Your Adblocker extension is off": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Adblocker uzantısı kapalı"
+          }
+        }
+      }
+    },
+    "The address will be published with the app.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adres uygulamayla birlikte yayımlanacaktır."
+          }
+        }
+      }
+    },
+    "The license text is in English, the language in which it is legally binding.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisans metni, hukuken bağlayıcı olduğu dil olan İngilizcedir."
+          }
+        }
+      }
+    },
+    "The purchase could not be verified.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satın alma doğrulanamadı."
+          }
+        }
+      }
+    },
+    "The setting could not be saved: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayar kaydedilemedi: %@"
+          }
+        }
+      }
+    },
+    "The trial is free for 7 days. When it ends, all protection turns off unless you unlock lifetime access for %@. That is a one-time purchase, not a subscription.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deneme 7 gün boyunca ücretsizdir. Sona erdiğinde, ömür boyu erişimi %@ karşılığında açmazsanız tüm koruma kapanır. Bu tek seferlik bir satın almadır, abonelik değildir."
+          }
+        }
+      }
+    },
+    "These services are run by others and are not affiliated with Your Adblocker.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hizmetler başkaları tarafından işletilir ve Your Adblocker ile bağlantılı değildir."
+          }
+        }
+      }
+    },
+    "Tick all seven Your Adblocker entries": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedi Your Adblocker girişinin hepsini işaretleyin"
+          }
+        }
+      }
+    },
+    "Trackers": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takipçiler"
+          }
+        }
+      }
+    },
+    "Try Your Adblocker free for 7 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Adblocker'ı 7 gün ücretsiz deneyin"
+          }
+        }
+      }
+    },
+    "Turn it on in Safari settings to block more ads, including YouTube ads": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube reklamları dahil daha fazla reklamı engellemek için Safari ayarlarından açın"
+          }
+        }
+      }
+    },
+    "Turn on all seven Your Adblocker entries": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedi Your Adblocker girişinin hepsini açın"
+          }
+        }
+      }
+    },
+    "Turn on the content blockers": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçerik engelleyicileri açın"
+          }
+        }
+      }
+    },
+    "Turn on the content blockers in Safari": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari'de içerik engelleyicileri açın"
+          }
+        }
+      }
+    },
+    "Turn them on in Safari settings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari ayarlarından açın"
+          }
+        }
+      }
+    },
+    "Unlock": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilidi aç"
+          }
+        }
+      }
+    },
+    "Unlock lifetime access for %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ömür boyu erişimi %@ karşılığında aç"
+          }
+        }
+      }
+    },
+    "Unlock lifetime access to block ads again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reklamları yeniden engellemek için ömür boyu erişimi açın"
+          }
+        }
+      }
+    },
+    "Update now": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi güncelle"
+          }
+        }
+      }
+    },
+    "Uses the languages of this device. Each regional filter adds rules for sites in that language.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihazın dillerini kullanır. Her bölgesel filtre, o dildeki siteler için kurallar ekler."
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm"
+          }
+        }
+      }
+    },
+    "Welcome to Your Adblocker": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Adblocker'a hoş geldiniz"
+          }
+        }
+      }
+    },
+    "What to block": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neler engellensin"
+          }
+        }
+      }
+    },
+    "Wi-Fi networks without DNS protection": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNS korumasız Wi-Fi ağları"
+          }
+        }
+      }
+    },
+    "With this method your DNS requests go, encrypted, to the service you choose, and that service decides what to block with its own lists. Your Adblocker's lists and allowed sites do not apply to it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yöntemde DNS istekleriniz şifreli olarak seçtiğiniz hizmete gider ve neyin engelleneceğine o hizmet kendi listeleriyle karar verir. Your Adblocker'ın listeleri ve izin verilen siteler bunda geçerli değildir."
+          }
+        }
+      }
+    },
+    "Works on youtube.com in Safari. Ads inside the YouTube app cannot be blocked.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari'de youtube.com'da çalışır. YouTube uygulamasının içindeki reklamlar engellenemez."
+          }
+        }
+      }
+    },
+    "YouTube ads": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube reklamları"
+          }
+        }
+      }
+    },
+    "Your Adblocker": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Adblocker"
+          }
+        }
+      }
+    },
+    "Your Adblocker filters DNS on this device with its own lists and your allowed sites. Only DNS requests pass through it; your other traffic and your IP address are untouched, and nothing is sent to us. iOS shows this as a VPN because it uses the same system feature.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Adblocker, DNS'i bu cihazda kendi listeleri ve izin verdiğiniz sitelerle filtreler. İçinden yalnızca DNS istekleri geçer; diğer trafiğinize ve IP adresinize dokunulmaz, bize hiçbir şey gönderilmez. iOS bunu VPN olarak gösterir, çünkü aynı sistem özelliğini kullanır."
+          }
+        }
+      }
+    },
+    "Your Adblocker is free software. You can redistribute it and modify it under the terms of the GNU General Public License, version 3.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Adblocker özgür bir yazılımdır. GNU Genel Kamu Lisansı'nın 3. sürümünün koşulları altında yeniden dağıtabilir ve değiştirebilirsiniz."
+          }
+        }
+      }
+    },
+    "Your free trial has ended": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz denemeniz sona erdi"
+          }
+        }
+      }
+    },
+    "example.com": {
+      "shouldTranslate": false
+    },
+    "https://dns.example.com/dns-query": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://dns.example.com/dns-query"
+          }
+        }
+      }
+    },
+    "iOS asks you to choose the DNS setting yourself: open Settings, then General, VPN & Device Management, DNS, and select Your Adblocker.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS, DNS ayarını sizin seçmenizi ister: Ayarlar'ı açın, ardından Genel, VPN ve Aygıt Yönetimi, DNS'e gidin ve Your Adblocker'ı seçin."
+          }
+        }
+      }
+    },
+    "macOS asks you to turn the DNS setting on yourself: open System Settings, then Network, Filters, and enable Your Adblocker.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS, DNS ayarını sizin açmanızı ister: Sistem Ayarları'nı açın, ardından Ağ, Filtreler'e gidin ve Your Adblocker'ı etkinleştirin."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

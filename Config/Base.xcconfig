@@ -1,0 +1,45 @@
+// Project-wide build settings. Identifiers live here and nowhere else.
+// Personal values (team ID) go into Config/Local.xcconfig, which is not committed.
+
+// Permanent once the app is submitted.
+APP_BUNDLE_ID = com.ilkayayas.youradblocker
+APP_GROUP_ID = group.$(APP_BUNDLE_ID)
+// Deliberately not under APP_BUNDLE_ID: see the AppUITests target in project.yml.
+UITESTS_BUNDLE_ID = com.ilkayayas.uitests.youradblocker
+
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+// Minimum OS versions. iOS 17.0-17.1 cap a content blocker at about 10 MB of JSON,
+// which the ad filters cannot meet.
+IPHONEOS_DEPLOYMENT_TARGET = 17.2
+MACOSX_DEPLOYMENT_TARGET = 14.0
+
+SWIFT_VERSION = 6.0
+CODE_SIGN_STYLE = Automatic
+DEVELOPMENT_TEAM =
+
+// Public address of this source code, shown on the licences screen and in the
+// App Store description. Write the
+// slashes as $(SLASH)$(SLASH): two plain slashes start a comment in this file.
+SLASH = /
+SOURCE_CODE_URL = https:$(SLASH)$(SLASH)github.com/ilkayayas/your-adblocker-apple
+
+// Recipient of "Report an ad" e-mails from the Safari extension. Empty leaves the
+// recipient for the user to fill in.
+REPORT_EMAIL = ilkayayas@icloud.com
+
+// Local filtering (packet tunnel). NO builds the app without the tunnel
+// extension, its entitlement and its interface; Native mode stays.
+// After changing it, run scripts/generate.sh to regenerate the Xcode project.
+DNS_TUNNEL_ENABLED = YES
+TUNNEL_CONDITION_YES = DNS_TUNNEL_ENABLED
+// The app's entitlements file with or without the packet tunnel entitlement.
+TUNNEL_ENTITLEMENTS_SUFFIX_YES = -Tunnel
+TUNNEL_ENTITLEMENTS_SUFFIX_NO =
+TUNNEL_ENTITLEMENTS_SUFFIX = $(TUNNEL_ENTITLEMENTS_SUFFIX_$(DNS_TUNNEL_ENABLED))
+TUNNEL_CONDITION_NO =
+// The Swift compilation conditions that use this are set in project.yml, because
+// the generated project's own value would override one set here.
+
+#include? "Local.xcconfig"

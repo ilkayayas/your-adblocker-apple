@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Adblocker test page</title>
+<style>
+  body { font: 16px -apple-system, sans-serif; margin: 16px; color: #111; }
+  h1 { font-size: 20px; }
+  .slot { background: #ffd54a; border: 2px dashed #b8860b; padding: 14px; margin: 10px 0; font-weight: 600; }
+  .article { background: #e8f1ff; padding: 14px; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; margin-top: 14px; }
+  td { border-bottom: 1px solid #ddd; padding: 6px 4px; }
+  .blocked { color: #0a7d2c; font-weight: 700; }
+  .open { color: #c62828; font-weight: 700; }
+  #summary { font-size: 18px; font-weight: 700; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>Your Adblocker test page</h1>
+<p>Yellow boxes imitate ads. With protection on they disappear and the requests below are blocked.</p>
+
+<div class="article" id="control-article">Article text that must stay visible.</div>
+
+<!-- Generic cosmetic rules from AdGuard Base -->
+<div class="slot ad-rect" id="c-ad-rect">AD: .ad-rect</div>
+<div class="slot" id="top_google_ads">AD: #top_google_ads</div>
+<!-- AdGuard Turkish -->
+<div class="slot playerTextReklam" id="c-turkish">REKLAM: .playerTextReklam</div>
+<!-- Our own list: a sponsor banner whose link goes to an ad server -->
+<div class="slot" id="c-own"><a href="https://ad.doubleclick.net/ddm/clk/123456;0;0">SPONSOR banner linking to an ad server</a></div>
+
+<!-- Rules only the Safari Web Extension can apply (test rules added by the check script) -->
+<div class="slot ext-target" id="a-extcss">AD found by text: EXTENDED-CSS-AD</div>
+<div class="slot css-inject-target" id="a-cssinject">AD hidden by injected CSS</div>
+
+<table id="results"></table>
+<div id="summary">running…</div>
+
+<script src="control.js"></script>
+<script>
+const checks = [];
+function row(name, blocked, expectBlocked) {
+  checks.push({ name, blocked, ok: blocked === expectBlocked });
+  const tr = document.createElement('tr');
+  // Green means "as expected with protection on", red means the opposite.
+  tr.innerHTML = `<td>${name}</td><td class="${blocked === expectBlocked ? 'blocked' : 'open'}">${blocked ? 'blocked' : 'not blocked'}</td>`;
+  document.getElementById('results').appendChild(tr);
+}
+// A blocked request rejects; an allowed one resolves with an opaque response.
+function probe(url) {
+  return fetch(url, { mode: 'no-cors', cache: 'no-store' }).then(() => false, () => true);
+}
+function hidden(id) {
+  const element = document.getElementById(id);
+  return !element || element.offsetHeight === 0;
+}
+async function run() {
+  row('request: ad network script (googlesyndication.com)', await probe('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'), true);
+  row('request: tracker (google-analytics.com)', await probe('https://www.google-analytics.com/analytics.js'), true);
+  row('request: tracker (scorecardresearch.com)', await probe('https://sb.scorecardresearch.com/beacon.js'), true);
+  row('request: neutral site (example.org) stays open', await probe('https://example.org/'), false);
+  row('hidden: .ad-rect', hidden('c-ad-rect'), true);
+  row('hidden: #top_google_ads', hidden('top_google_ads'), true);
+  row('hidden: Turkish filter .playerTextReklam', hidden('c-turkish'), true);
+  row('hidden: own list, sponsor link to ad server', hidden('c-own'), true);
+  // Advanced rules, applied by the web extension.
+  row('advanced: extended CSS (:contains)', hidden('a-extcss'), true);
+  row('advanced: injected CSS', getComputedStyle(document.getElementById('a-cssinject')).visibility === 'hidden', true);
+  row('advanced: scriptlet (set-constant)', window.yourAdblockerScriptletTest === true, true);
+  row('article stays visible', hidden('control-article'), false);
+  row('local script stays loaded', window.controlLoaded !== true, false);
+  const blocked = checks.filter(c => c.blocked).length;
+  const passed = checks.filter(c => c.ok).length;
+  document.getElementById('summary').textContent = `${passed} of ${checks.length} as expected with protection on`;
+  const label = new URLSearchParams(location.search).get('run') || 'manual';
+  fetch('/report', { method: 'POST', body: JSON.stringify({ run: label, visible: document.visibilityState === 'visible', userAgent: navigator.userAgent, passed, total: checks.length, blocked, checks }) }).catch(() => {});
+}
+// Give cosmetic rules a moment to apply.
+window.addEventListener('load', () => setTimeout(run, 800));
+</script>
+</body>
+</html>

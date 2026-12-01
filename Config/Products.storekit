@@ -1,0 +1,65 @@
+{
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
+  },
+  "identifier": "7A6D3C1E",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "0",
+      "familyShareable": false,
+      "internalID": "A1F3C9D2",
+      "localizations": [
+        {
+          "description": "Try all protection free for 7 days.",
+          "displayName": "7-Day Trial",
+          "locale": "en_US"
+        },
+        {
+          "description": "Tüm korumayı 7 gün ücretsiz deneyin.",
+          "displayName": "7 Günlük Deneme",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.ilkayayas.youradblocker.trial7day",
+      "referenceName": "7-Day Trial",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "B7E4D0A6",
+      "localizations": [
+        {
+          "description": "All protection on iPhone, iPad and Mac. One-time purchase.",
+          "displayName": "Lifetime Access",
+          "locale": "en_US"
+        },
+        {
+          "description": "iPhone, iPad ve Mac'te tüm koruma. Tek seferlik satın alma.",
+          "displayName": "Ömür Boyu Erişim",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.ilkayayas.youradblocker.lifetime",
+      "referenceName": "Lifetime Access",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

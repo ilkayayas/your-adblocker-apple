@@ -1,0 +1,290 @@
+# Your Adblocker for iPhone, iPad and Mac.
+# Generate the Xcode project with `xcodegen generate`; the .xcodeproj is not committed.
+name: YourAdblocker
+# The packet tunnel target exists only when DNS_TUNNEL_ENABLED is YES in
+# Config/Base.xcconfig; scripts/generate.sh passes that on as DNS_TUNNEL.
+include:
+  - path: Config/tunnel.yml
+    enable: ${DNS_TUNNEL}
+    relativePaths: false
+options:
+  createIntermediateGroups: true
+  groupSortPosition: top
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  configs:
+    # DEBUG enables the development hooks; DNS_TUNNEL_ENABLED compiles the Local
+    # filtering code in or out (see Config/Base.xcconfig).
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG $(TUNNEL_CONDITION_$(DNS_TUNNEL_ENABLED))
+    Release:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(TUNNEL_CONDITION_$(DNS_TUNNEL_ENABLED))
+  base:
+    # Replaces XcodeGen's "iPhone Developer" preset, which is wrong for the Mac.
+    CODE_SIGN_IDENTITY: Apple Development
+packages:
+  Core:
+    path: Packages/Core
+  Conversion:
+    path: Packages/Conversion
+
+targetTemplates:
+  # One Safari content blocker. All six share the handler in Blockers/Shared and
+  # differ only in bundle ID and display name. The blocker kind is derived from
+  # the last component of the bundle ID (see Core.BlockerKind).
+  ContentBlocker:
+    type: app-extension
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - Blockers/Shared
+      # Localized name and description shown in Safari's settings.
+      - Blockers/${target_name}
+    dependencies:
+      - package: Core
+      # On macOS an extension without AppKit never receives Safari's request
+      # ("misconfigured plugin ... possible missing linkage" in the system log).
+      - sdk: Cocoa.framework
+        destinationFilters: [macOS]
+    info:
+      path: Blockers/Generated/${target_name}-Info.plist
+      properties:
+        CFBundleDisplayName: ${displayName}
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSHumanReadableDescription: Part of Your Adblocker. Turn on all six for full protection.
+        AppGroupIdentifier: $(APP_GROUP_ID)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.content-blocker
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ContentBlockerRequestHandler
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).${target_name}
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": Config/Extension-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Config/Extension-macOS.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        SKIP_INSTALL: YES
+
+targets:
+  App:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - App/Sources
+      # Bundled filter snapshot; fetch it with scripts/update-snapshot.sh.
+      - path: Snapshot/ios
+        type: folder
+        buildPhase: resources
+        destinationFilters: [iOS]
+      - path: Snapshot/macos
+        type: folder
+        buildPhase: resources
+        destinationFilters: [macOS]
+      - path: filters/your-adblocker.txt
+        buildPhase: resources
+      # Shown on the licences screen.
+      - path: LICENSE
+        buildPhase: resources
+      - path: Snapshot/manifest.json
+        buildPhase: resources
+      - path: Snapshot/dns.txt
+        buildPhase: resources
+    dependencies:
+      - package: Core
+      - package: Conversion
+      - target: BlockerGeneral
+      - target: BlockerPrivacy
+      - target: BlockerSecurity
+      - target: BlockerAnnoyances
+      - target: BlockerOther
+      - target: BlockerCustom
+      - target: WebExtension
+    info:
+      path: App/Generated/App-Info.plist
+      properties:
+        CFBundleDisplayName: Your Adblocker
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AppGroupIdentifier: $(APP_GROUP_ID)
+        SourceCodeURL: $(SOURCE_CODE_URL)
+        LSApplicationCategoryType: public.app-category.utilities
+        ITSAppUsesNonExemptEncryption: false
+        BGTaskSchedulerPermittedIdentifiers:
+          - $(APP_BUNDLE_ID).refresh
+        UIBackgroundModes:
+          - fetch
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_NAME: Your Adblocker
+        PRODUCT_MODULE_NAME: App
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # On the Mac, embedded frameworks live in Contents/Frameworks.
+        "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]": "$(inherited) @executable_path/../Frameworks"
+        CODE_SIGN_IDENTITY: Apple Development
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": Config/App-iOS$(TUNNEL_ENTITLEMENTS_SUFFIX).entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Config/App-macOS$(TUNNEL_ENTITLEMENTS_SUFFIX).entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+
+  # Drives Settings and Safari on a simulator or device. It deliberately has no
+  # target application: a test session reinstalls its target app, and a reinstall
+  # switches the app's Safari extensions off. The app is installed separately.
+  AppUITests:
+    type: bundle.ui-testing
+    supportedDestinations: [iOS]
+    sources:
+      - AppUITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(UITESTS_BUNDLE_ID)
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: Apple Development
+
+  # Safari Web Extension: applies the rules Safari cannot apply natively
+  # (scriptlets, extended CSS), shows the popup and handles YouTube player ads.
+  # Its JavaScript is built by scripts/build-webext.sh into WebExtension/Resources.
+  WebExtension:
+    type: app-extension
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - WebExtension/Native
+      - path: WebExtension/Resources/manifest.json
+        buildPhase: resources
+      - path: WebExtension/Resources/background.js
+        buildPhase: resources
+      - path: WebExtension/Resources/content.js
+        buildPhase: resources
+      - path: WebExtension/Resources/popup.js
+        buildPhase: resources
+      - path: WebExtension/Resources/popup.html
+        buildPhase: resources
+      - path: WebExtension/Resources/popup.css
+        buildPhase: resources
+      - path: WebExtension/Resources/_locales
+        type: folder
+        buildPhase: resources
+      - path: WebExtension/Resources/images
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: Core
+      - package: Conversion
+      - sdk: Cocoa.framework
+        destinationFilters: [macOS]
+    info:
+      path: WebExtension/Generated/WebExtension-Info.plist
+      properties:
+        CFBundleDisplayName: Your Adblocker
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AppGroupIdentifier: $(APP_GROUP_ID)
+        ReportEmail: $(REPORT_EMAIL)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).WebExtension
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": Config/Extension-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Config/Extension-macOS.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        SKIP_INSTALL: YES
+
+  # Unit tests that need the app: purchases against the local StoreKit configuration.
+  AppTests:
+    type: bundle.unit-test
+    supportedDestinations: [iOS]
+    sources:
+      - AppTests
+      - path: Config/Products.storekit
+        buildPhase: resources
+    dependencies:
+      - target: App
+      - package: Core
+      - sdk: StoreKitTest.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(UITESTS_BUNDLE_ID).unit
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Your Adblocker.app/Your Adblocker"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        CODE_SIGN_IDENTITY: Apple Development
+
+  # UI tests of the app itself; run on the simulator through the App scheme.
+  AppFlowTests:
+    type: bundle.ui-testing
+    supportedDestinations: [iOS]
+    sources:
+      - AppFlowTests
+    dependencies:
+      - target: App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(UITESTS_BUNDLE_ID).flow
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: App
+        CODE_SIGN_IDENTITY: Apple Development
+
+  BlockerGeneral:
+    templates: [ContentBlocker]
+    templateAttributes:
+      displayName: Ads
+  BlockerPrivacy:
+    templates: [ContentBlocker]
+    templateAttributes:
+      displayName: Privacy
+  BlockerSecurity:
+    templates: [ContentBlocker]
+    templateAttributes:
+      displayName: Security
+  BlockerAnnoyances:
+    templates: [ContentBlocker]
+    templateAttributes:
+      displayName: Annoyances
+  BlockerOther:
+    templates: [ContentBlocker]
+    templateAttributes:
+      displayName: Other
+  BlockerCustom:
+    templates: [ContentBlocker]
+    templateAttributes:
+      displayName: Custom
+
+schemes:
+  App:
+    build:
+      targets:
+        App: all
+    run:
+      config: Debug
+      # Local purchases while developing; see Config/Products.storekit.
+      storeKitConfiguration: Config/Products.storekit
+    test:
+      config: Debug
+      targets:
+        - AppFlowTests
+        - AppTests
+    archive:
+      config: Release
+  # Separate scheme on purpose: it does not build or install the app, so running
+  # these tests leaves the installed app and its Safari extension switches alone.
+  UITests:
+    build:
+      targets:
+        AppUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - AppUITests
