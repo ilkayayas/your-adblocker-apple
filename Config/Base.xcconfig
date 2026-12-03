@@ -8,7 +8,7 @@ APP_GROUP_ID = group.$(APP_BUNDLE_ID)
 UITESTS_BUNDLE_ID = com.ilkayayas.uitests.youradblocker
 
 MARKETING_VERSION = 1.0.0
-CURRENT_PROJECT_VERSION = 2
+CURRENT_PROJECT_VERSION = 3
 
 // Minimum OS versions. iOS 17.0-17.1 cap a content blocker at about 10 MB of JSON,
 // which the ad filters cannot meet.
